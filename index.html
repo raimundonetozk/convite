@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uma pergunta pra você</title>
+<meta name="claude:search" content="Convite animado em português com um gatinho desenhado, que pergunta se a pessoa aceita sair. O botão Não foge pela tela e, depois do Sim, dá para escolher dia, horário e programa e enviar a resposta pelo WhatsApp.">
+<meta property="og:title" content="Tenho uma pergunta pra você 🐱">
+<meta property="og:description" content="Abre aqui, é rapidinho.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fundo:#2b0207; --fundo2:#4a0712; --cartao:#e9e8fb; --texto:#2d2a3a;
+  --sim:#23a047; --nao:#d93446; --rosa:#ff5c7a;
+  --titulo:'Fredoka',system-ui,sans-serif; --corpo:'Nunito',system-ui,sans-serif;
+  color-scheme:light;
+}
+/* cartão central sobre céu de corações */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:var(--corpo);color:var(--texto);min-height:100vh;min-height:100dvh;display:flex;padding:20px 16px;overflow-x:hidden;
+  background:radial-gradient(circle at 50% 40%,var(--fundo2),var(--fundo) 70%) var(--fundo)}
+#ceu{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.coracao{position:absolute;bottom:-40px;color:var(--rosa);animation:subir linear infinite;text-shadow:0 0 12px rgba(255,60,90,.7)}
+@keyframes subir{to{transform:translateY(-115vh) rotate(25deg)}}
+main{position:relative;margin:auto;width:100%;max-width:520px;background:var(--cartao);border-radius:48px;padding:26px 22px 30px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+h1{font-family:var(--titulo);font-weight:600;font-size:clamp(1.4rem,6vw,1.85rem);line-height:1.2;text-wrap:balance;margin-top:6px}
+[hidden]{display:none!important}
+button,.btn{font:600 1.05rem var(--titulo);border:0;border-radius:12px;padding:12px 30px;cursor:pointer;color:#fff;text-decoration:none;display:inline-block;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,.chip input:focus-visible+span{outline:3px solid #5a4fcf;outline-offset:2px}
+
+#frase{min-height:2.9em;display:flex;align-items:center;justify-content:center;color:var(--nao);font-weight:700;margin:6px 0 4px}
+#frase.pop{animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.6)}60%{transform:scale(1.08)}}
+.botoes{display:flex;justify-content:center;align-items:center;gap:26px;min-height:62px}
+#sim{background:var(--sim);transition:transform .25s;animation:pulsar 1.8s ease-in-out infinite;scale:var(--s,1)}
+@keyframes pulsar{50%{box-shadow:0 0 0 9px rgba(35,160,71,.18)}}
+#nao{background:var(--nao);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#nao.solto{position:fixed;z-index:10;transition:left .18s ease-out,top .18s ease-out}
+
+/* gato */
+.gato{width:min(210px,62vw);display:block;margin:0 auto;overflow:visible}
+.gato *{transform-box:fill-box}
+.corpo-gato{animation:respirar 2.6s ease-in-out infinite;transform-origin:bottom center}
+@keyframes respirar{50%{transform:scale(1.02,.975)}}
+.rabo{animation:abanar 1.6s ease-in-out infinite alternate;transform-origin:left bottom}
+@keyframes abanar{from{transform:rotate(-9deg)}to{transform:rotate(14deg)}}
+.olho{animation:piscar 4s infinite;transform-origin:center}
+@keyframes piscar{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.rosa-mao{animation:balancar 2s ease-in-out infinite alternate;transform-origin:bottom center}
+@keyframes balancar{from{transform:rotate(-7deg)}to{transform:rotate(8deg)}}
+.feliz-so,.triste-so{display:none}
+.gato.triste .triste-so{display:inline}
+.gato.triste .boca-normal{display:none}
+.lagrima{animation:cair 1.3s ease-in infinite}
+@keyframes cair{from{transform:translateY(0);opacity:1}to{transform:translateY(20px);opacity:0}}
+.gato.feliz{animation:dancar .7s ease-in-out infinite alternate}
+.gato.feliz .feliz-so{display:inline}
+.gato.feliz .normal-so{display:none}
+@keyframes dancar{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-12px) rotate(6deg)}}
+
+/* depois do sim */
+.sub{margin:10px auto 18px;max-width:38ch;line-height:1.45}
+form{display:flex;flex-direction:column;gap:14px;text-align:left}
+.linha{display:flex;gap:12px;flex-wrap:wrap}
+.linha label{flex:1 1 150px}
+label,legend{font-weight:700;font-size:.95rem}
+input[type=date],input[type=time],textarea{display:block;width:100%;margin-top:5px;padding:10px 12px;border:2px solid #c7c4ee;border-radius:12px;background:#fff;color:var(--texto);font:500 1rem var(--corpo);min-height:46px}
+textarea{resize:vertical}
+fieldset{border:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0}
+.chip span{display:block;padding:8px 14px;border-radius:99px;background:#fff;border:2px solid #c7c4ee;cursor:pointer}
+.chip input:checked+span{background:var(--rosa);border-color:var(--rosa);color:#38000a}
+#aviso{color:var(--nao);font-weight:700;text-align:center;min-height:1.3em}
+.enviar{background:#14783a;text-align:center;padding:14px 20px}
+#copiar{background:transparent;color:var(--texto);box-shadow:none;text-decoration:underline;font-size:.9rem;padding:4px}
+#resposta{font-size:.9rem;white-space:pre-wrap;background:#fff;border-radius:12px;padding:12px;user-select:all;-webkit-user-select:all}
+.confete{position:fixed;top:-20px;pointer-events:none;z-index:20;animation:cairConfete linear forwards}
+@keyframes cairConfete{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.coracao,.confete{display:none}}
+</style>
+</head>
+<body>
+<div id="ceu" aria-hidden="true"></div>
+
+<main>
+  <svg class="gato" id="gato" viewBox="0 0 220 200" role="img" aria-label="Gatinho segurando uma rosa">
+    <ellipse cx="110" cy="190" rx="70" ry="8" fill="#000" opacity=".08"/>
+    <path class="rabo" d="M150 175 C190 180 205 150 190 122" fill="none" stroke="#f2a65a" stroke-width="17" stroke-linecap="round"/>
+    <g class="corpo-gato">
+      <path d="M62 188 C55 135 75 112 110 112 C145 112 165 135 158 188 Z" fill="#f2a65a"/>
+      <ellipse cx="110" cy="162" rx="28" ry="26" fill="#fff3e2"/>
+      <path d="M55 62 L52 14 Q54 6 62 11 L95 36 Z M165 62 L168 14 Q166 6 158 11 L125 36 Z" fill="#f2a65a"/>
+      <path d="M62 46 L60 22 L80 37 Z M158 46 L160 22 L140 37 Z" fill="#ffb3bd"/>
+      <ellipse cx="110" cy="80" rx="64" ry="53" fill="#f2a65a"/>
+      <path d="M96 30 L100 46 M110 28 L110 47 M124 30 L120 46" stroke="#d9803a" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="110" cy="102" rx="34" ry="22" fill="#fff3e2"/>
+      <g class="normal-so">
+        <g class="olho"><ellipse cx="85" cy="78" rx="10" ry="12" fill="#2d1b14"/><circle cx="88" cy="73" r="4" fill="#fff"/></g>
+        <g class="olho"><ellipse cx="135" cy="78" rx="10" ry="12" fill="#2d1b14"/><circle cx="138" cy="73" r="4" fill="#fff"/></g>
+      </g>
+      <path class="feliz-so" d="M74 82 Q85 68 96 82 M124 82 Q135 68 146 82" fill="none" stroke="#2d1b14" stroke-width="5" stroke-linecap="round"/>
+      <g class="triste-so">
+        <path d="M72 66 L94 58 M148 66 L126 58" stroke="#2d1b14" stroke-width="4" stroke-linecap="round"/>
+        <path class="lagrima" d="M80 92 q-6 9 0 12 q6 -3 0 -12" fill="#5fb8ff"/>
+        <path d="M101 111 Q110 102 119 111" fill="none" stroke="#2d1b14" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+      <path d="M104 92 Q110 89 116 92 L110 99 Z" fill="#e8657a"/>
+      <path class="boca-normal" d="M98 104 Q104 111 110 101 Q116 111 122 104" fill="none" stroke="#2d1b14" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="66" cy="98" rx="10" ry="6" fill="#ff7d8f" opacity=".55"/>
+      <ellipse cx="154" cy="98" rx="10" ry="6" fill="#ff7d8f" opacity=".55"/>
+      <path d="M50 88 L22 83 M50 99 L24 104 M170 88 L198 83 M170 99 L196 104" stroke="#8a5530" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="135" cy="186" rx="17" ry="10" fill="#fff3e2"/>
+      <ellipse cx="90" cy="186" rx="17" ry="10" fill="#fff3e2"/>
+    </g>
+    <g class="rosa-mao">
+      <path d="M62 170 L48 112" stroke="#2f8f4e" stroke-width="5" stroke-linecap="round"/>
+      <path d="M55 142 Q36 140 34 126 Q52 124 55 142" fill="#3aaa5c"/>
+      <circle cx="46" cy="104" r="17" fill="#e0304a"/>
+      <path d="M38 103 q4 -10 14 -5 q7 7 -3 12 q-8 2 -7 -6 q3 -6 9 -2" fill="none" stroke="#8f0f24" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="62" cy="152" rx="13" ry="11" fill="#fff3e2"/>
+    </g>
+  </svg>
+
+  <section id="pergunta">
+    <h1 id="titulo">Você aceita sair comigo?</h1>
+    <p id="frase" aria-live="polite"></p>
+    <div class="botoes">
+      <button type="button" id="sim">SIM</button>
+      <button type="button" id="nao" tabindex="-1">NÃO</button>
+    </div>
+  </section>
+
+  <section id="aceitou" hidden>
+    <h1>EBAAAA! Você acabou de alegrar meu dia ❤️</h1>
+    <p class="sub">Prometo boa conversa e muitas risadas. Agora escolhe quando e o que vamos fazer:</p>
+    <form id="form" novalidate>
+      <div class="linha">
+        <label>📅 Que dia?<input type="date" id="dia"></label>
+        <label>⏰ Que horas?<input type="time" id="hora"></label>
+      </div>
+      <fieldset>
+        <legend>O que a gente vai fazer?</legend>
+        <div class="chips" id="chips"></div>
+      </fieldset>
+      <label>💌 Quer deixar um recado? (opcional)<textarea id="recado" rows="2"></textarea></label>
+      <p id="aviso" role="alert"></p>
+      <a class="btn enviar" id="enviar" target="_blank" rel="noopener" href="https://wa.me/">Enviar resposta pelo WhatsApp</a>
+      <button type="button" id="copiar">ou copiar a resposta</button>
+      <p id="resposta" hidden></p>
+    </form>
+  </section>
+</main>
+
+<script>
+// ===== PERSONALIZE AQUI =====
+const CONFIG = {
+  nomeDela: "",     // ex.: "Maria"
+  seuWhatsApp: ""   // DDI + DDD + número, só dígitos. ex.: "5583999999999"
+};
+// ============================
+
+const FRASES = [
+  "Tem certeza? 🥺",
+  "Acho que seu dedo escorregou…",
+  "O gatinho ficou triste 😿",
+  "Olha que o passeio vai ser bom!",
+  "Eu deixo você escolher o lugar",
+  "Tem sobremesa incluída 🍨",
+  "Esse botão tá com defeito, tenta o verde",
+  "Prometo que a conversa vai ser boa",
+  "Só um cafezinho, vai? ☕",
+  "Quase! Mas não foi dessa vez 😹",
+  "O SIM tá bem mais fácil de clicar 👀"
+];
+const PROGRAMAS = ["☕ Café","🍨 Sorvete","🎬 Cinema","🍕 Comer algo","🌳 Passear","🎁 Me surpreenda"];
+const $ = id => document.getElementById(id);
+const sim = $("sim"), nao = $("nao"), gato = $("gato"), frase = $("frase");
+let tentativas = 0, ultimaFuga = 0, aceitou = false;
+
+if (CONFIG.nomeDela) $("titulo").textContent = CONFIG.nomeDela + ", você aceita sair comigo?";
+
+// corações subindo
+for (let i = 0; i < 28; i++) {
+  const c = document.createElement("span");
+  c.className = "coracao";
+  c.textContent = "♥";
+  c.style.cssText = `left:${Math.random()*100}%;font-size:${10+Math.random()*26}px;opacity:${.25+Math.random()*.6};animation-duration:${7+Math.random()*10}s;animation-delay:-${Math.random()*15}s`;
+  $("ceu").appendChild(c);
+}
+
+// ===== botão NÃO fujão =====
+const cruza = (a, b, folga) => a.left < b.right+folga && a.right > b.left-folga && a.top < b.bottom+folga && a.bottom > b.top-folga;
+
+function posicionar(px, py) {
+  const w = nao.offsetWidth, h = nao.offsetHeight, m = 16;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  const proibidos = [sim.getBoundingClientRect(), frase.getBoundingClientRect()];
+  let x = m, y = m;
+  for (let i = 0; i < 120; i++) {
+    x = m + Math.random() * Math.max(0, vw - w - 2*m);
+    y = m + Math.random() * Math.max(0, vh - h - 2*m);
+    const r = {left:x, top:y, right:x+w, bottom:y+h};
+    if (Math.hypot(x+w/2-px, y+h/2-py) > 150 && !proibidos.some(p => cruza(r, p, 18))) break;
+  }
+  nao.style.left = x + "px";
+  nao.style.top = y + "px";
+}
+
+function soltar() {
+  if (nao.classList.contains("solto")) return;
+  const r = nao.getBoundingClientRect();
+  nao.style.left = r.left + "px";
+  nao.style.top = r.top + "px";
+  document.body.appendChild(nao);   // sai do cartão para andar pela tela toda
+  nao.classList.add("solto");
+  nao.offsetWidth;                  // aplica a posição inicial antes de animar
+}
+
+function fugir(px, py) {
+  if (aceitou) return;
+  soltar();
+  posicionar(px, py);
+  const agora = Date.now();
+  if (agora - ultimaFuga < 700) return;   // dá tempo de ler cada frase
+  ultimaFuga = agora;
+  frase.textContent = FRASES[tentativas % FRASES.length];
+  frase.classList.remove("pop"); frase.offsetWidth; frase.classList.add("pop");
+  tentativas++;
+  gato.classList.add("triste");
+  sim.style.setProperty("--s", Math.min(1 + tentativas * .05, 1.35));
+}
+
+["pointerenter","pointerdown","click","touchstart"].forEach(tipo =>
+  nao.addEventListener(tipo, e => {
+    e.preventDefault();
+    const p = e.touches ? e.touches[0] : e;
+    fugir(p.clientX || 0, p.clientY || 0);
+  }, {passive:false})
+);
+// no computador, foge antes de o mouse encostar
+document.addEventListener("pointermove", e => {
+  if (aceitou || e.pointerType !== "mouse") return;
+  const r = nao.getBoundingClientRect();
+  const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
+  const dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+  if (Math.hypot(dx, dy) < 45) fugir(e.clientX, e.clientY);
+});
+addEventListener("resize", () => {
+  if (!nao.classList.contains("solto") || aceitou) return;
+  const r = nao.getBoundingClientRect();
+  if (r.right > document.documentElement.clientWidth || r.bottom > innerHeight) posicionar(0, 0);
+});
+
+// ===== SIM =====
+function aceitar(comFesta) {
+  aceitou = true;
+  nao.hidden = true;
+  $("pergunta").hidden = true;
+  $("aceitou").hidden = false;
+  gato.classList.remove("triste");
+  gato.classList.add("feliz");
+  if (comFesta) { festa(); scrollTo(0, 0); }
+}
+sim.addEventListener("click", () => aceitar(true));
+
+function festa() {
+  const itens = ["💖","🎉","🌹","✨","💕","🐾"];
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement("span");
+    c.className = "confete";
+    c.textContent = itens[i % itens.length];
+    c.style.cssText = `left:${Math.random()*96}vw;font-size:${14+Math.random()*16}px;animation-duration:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()*1.2}s`;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 6500);
+  }
+}
+
+// ===== formulário =====
+PROGRAMAS.forEach((nome, i) => {
+  const l = document.createElement("label");
+  l.className = "chip";
+  l.innerHTML = `<input type="radio" name="programa" id="p${i}" value="${nome}"><span>${nome}</span>`;
+  $("chips").appendChild(l);
+});
+
+const doisDig = n => String(n).padStart(2, "0");
+const hoje = new Date();
+$("dia").min = `${hoje.getFullYear()}-${doisDig(hoje.getMonth()+1)}-${doisDig(hoje.getDate())}`;
+
+function mensagem() {
+  const dia = $("dia").value, hora = $("hora").value;
+  let quando = "";
+  if (dia) {
+    const [a, m, d] = dia.split("-").map(Number);
+    quando = new Date(a, m-1, d).toLocaleDateString("pt-BR", {weekday:"long", day:"2-digit", month:"2-digit"});
+  }
+  const prog = document.querySelector("input[name=programa]:checked");
+  const recado = $("recado").value.trim();
+  return "Aceito sair com você! 💖" +
+    (quando ? `\n📅 ${quando}` : "") +
+    (hora ? `\n⏰ ${hora}` : "") +
+    (prog ? `\n✨ ${prog.value}` : "") +
+    (recado ? `\n💌 ${recado}` : "");
+}
+
+function atualizar() {
+  const numero = CONFIG.seuWhatsApp.replace(/\D/g, "");
+  $("enviar").href = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem())}`;
+  if (!$("resposta").hidden) $("resposta").textContent = mensagem();
+}
+$("form").addEventListener("input", () => { $("aviso").textContent = ""; atualizar(); });
+$("form").addEventListener("submit", e => e.preventDefault());
+
+function completo() {
+  const dia = $("dia").value;
+  if (!dia || !$("hora").value) { $("aviso").textContent = "Escolhe o dia e o horário primeiro 🙂"; return false; }
+  if (dia < $("dia").min) { $("aviso").textContent = "Esse dia já passou, escolhe outro 🙂"; return false; }
+  return true;
+}
+$("enviar").addEventListener("click", e => { if (!completo()) e.preventDefault(); else atualizar(); });
+$("copiar").addEventListener("click", () => {
+  if (!completo()) return;
+  $("resposta").textContent = mensagem();
+  $("resposta").hidden = false;
+  const ok = () => $("copiar").textContent = "Copiado! Agora é só colar na conversa ✔";
+  const falhou = () => $("copiar").textContent = "Segure o texto abaixo para copiar";
+  navigator.clipboard ? navigator.clipboard.writeText(mensagem()).then(ok, falhou) : falhou();
+});
+atualizar();
+
+// mantém as respostas se a página for atualizada dentro do visualizador
+const hot = window.claude?.hot;
+hot?.snapshot(() => ({aceitou, dia:$("dia").value, hora:$("hora").value, recado:$("recado").value,
+  prog:document.querySelector("input[name=programa]:checked")?.id}));
+function iniciar(d) {
+  if (!d?.aceitou) return;
+  aceitar(false);
+  ["dia","hora","recado"].forEach(k => $(k).value = d[k] || "");
+  if (d.prog) $(d.prog).checked = true;
+  atualizar();
+}
+hot?.ready ? hot.ready(iniciar) : iniciar(hot?.data);
+</script>
+</body>
+</html>
